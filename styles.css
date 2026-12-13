@@ -8,11 +8,13 @@
   --exec: #2c8c9c;
   --claude: #e08a2c;
   --cp: #c0187a;
+  --f5: #d42a3c;
   /* darker variants for small text on light grounds (contrast) */
   --fmg-text: #1c6e4b;
   --faz-text: #2a5fac;
   --claude-text: #9a4d12;
   --cp-text: #a3125f;
+  --f5-text: #a81c2d;
   --link: #a4521c;
   --sans: "Overpass", "Helvetica Neue", Arial, sans-serif;
   --mono: "Overpass Mono", ui-monospace, Menlo, monospace;
@@ -66,6 +68,7 @@ h1 {
 .map .stn:hover circle, .map .stn:focus-visible circle { r: 15; stroke-width: 7; }
 .map .stn:hover .lbl, .map .stn:focus-visible .lbl { text-decoration: underline; }
 .map a { outline: none; cursor: pointer; }
+.map .stn-soon circle { fill: #fff; stroke-width: 6; stroke-dasharray: 4 4; }
 
 .key {
   display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 1rem 0.25rem 0;
@@ -84,12 +87,13 @@ h1 {
 .dir h2.dashed::before { background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 10px); }
 .dir ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .dir li { border-bottom: 1px solid var(--rule); }
-.dir li a {
+.dir li a, .dir li .soon {
   display: grid; grid-template-columns: 2.25rem auto minmax(0, 1fr); align-items: center; gap: 0.75rem;
   padding: 0.55rem 0.25rem; text-decoration: none;
   transition: padding 0.12s ease, background 0.12s ease;
 }
 .dir li a:hover { background: #fff; padding-left: 0.75rem; }
+.dir li .soon { color: var(--ink-soft); }
 .dir li img { width: 2.25rem; height: 2.25rem; }
 .dir li b { font-weight: 800; }
 .dir li span { font-size: 0.85rem; color: var(--ink-soft); text-align: right; }
@@ -117,7 +121,7 @@ footer {
   .intro { grid-template-columns: 1fr; gap: 1rem; }
   .map, .key { display: none; }
   .dir { margin-top: 1.5rem; }
-  .dir li a { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .dir li a, .dir li .soon { grid-template-columns: 2.25rem minmax(0, 1fr); }
   .dir li span { grid-column: 2; text-align: left; margin-top: -0.6rem; }
 }
 
