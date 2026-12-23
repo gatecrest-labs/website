@@ -26,15 +26,15 @@
       <p>
         A personal lab for AI-assisted software, built with Claude. Follow a
         vendor line to the tool you need, or ride the Claude line to see
-        how it was built.
+        how it was built. The Platform line shows where it runs.
       </p>
     </header>
 
     <main>
       <div class="map" role="group" aria-label="Map of the tool suite">
-    <svg viewBox="0 0 1100 740" role="img" aria-labelledby="mt md">
+    <svg viewBox="0 0 1100 870" role="img" aria-labelledby="mt md">
       <title id="mt">Suite map</title>
-      <desc id="md">Provider-1 line: chkHealth. BIG-IP line: f5Health. FortiManager line: 4tHealth, 4tHealth+, 4tAnalyst. FortiAnalyzer line: 4tLog. All four lines meet at 4tExecutive. The Claude line runs beneath, from Claude Code through MCP, Claude plugins and LLM at runtime to future certifications.</desc>
+      <desc id="md">Provider-1 line: chkHealth. BIG-IP line: f5Health. FortiManager line: 4tHealth, 4tHealth+, 4tAnalyst. FortiAnalyzer line: 4tLog. All four lines meet at 4tExecutive. The Claude line runs beneath, from Claude Code through MCP, Claude plugins and LLM at runtime to future certifications. Below it, the Platform line shows where the suite runs: GCP GKE in testing; AWS EKS, Azure AKS and Linux k3s planned.</desc>
 
       <!-- Provider-1 line (magenta), around the east side to 4tExecutive -->
       <text class="line-name" x="30" y="86" style="fill:var(--cp-text)">Provider-1 line</text>
@@ -112,6 +112,24 @@
       <g><circle cx="930" cy="650" r="10" fill="#fff" stroke="var(--claude)" stroke-width="6" stroke-dasharray="4 4"/>
         <text class="lbl" x="930" y="692" text-anchor="middle" style="font-size:15px">Certifications</text>
         <text class="sub" x="930" y="710" text-anchor="middle">as they become available</text></g>
+
+      <!-- Platform line (violet): where the suite runs; dashed past what exists -->
+      <text class="line-name" x="30" y="766" style="fill:var(--plat-text)">Platform line</text>
+      <path d="M40 790 H120" fill="none" stroke="var(--plat)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M140 790 H720" fill="none" stroke="var(--plat)" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 18"/>
+      <a class="stn" href="https://github.com/gatecrest-labs/terraform-scripts"><g>
+        <circle cx="120" cy="790" r="12" style="stroke:var(--plat)"/>
+        <text class="lbl" x="120" y="832" text-anchor="middle">GCP (GKE)</text>
+        <text class="sub" x="120" y="850" text-anchor="middle">Terraform, in testing</text></g></a>
+      <g><circle cx="320" cy="790" r="10" fill="#fff" stroke="var(--plat)" stroke-width="6" stroke-dasharray="4 4"/>
+        <text class="lbl" x="320" y="832" text-anchor="middle" style="font-size:15px">AWS (EKS)</text>
+        <text class="sub" x="320" y="850" text-anchor="middle">planned</text></g>
+      <g><circle cx="520" cy="790" r="10" fill="#fff" stroke="var(--plat)" stroke-width="6" stroke-dasharray="4 4"/>
+        <text class="lbl" x="520" y="832" text-anchor="middle" style="font-size:15px">Azure (AKS)</text>
+        <text class="sub" x="520" y="850" text-anchor="middle">planned</text></g>
+      <g><circle cx="720" cy="790" r="10" fill="#fff" stroke="var(--plat)" stroke-width="6" stroke-dasharray="4 4"/>
+        <text class="lbl" x="720" y="832" text-anchor="middle" style="font-size:15px">Linux (k3s)</text>
+        <text class="sub" x="720" y="850" text-anchor="middle">planned</text></g>
     </svg>
   </div>
 
@@ -122,6 +140,7 @@
         <span><i style="background:var(--faz)"></i>Talks to FortiAnalyzer</span>
         <span><i style="background:var(--exec)"></i>Rolls them all up</span>
         <span><i style="background:var(--claude)"></i>How Claude was used</span>
+        <span><i style="background:var(--plat)"></i>Where it runs</span>
       </div>
 
       <section class="dir" aria-label="The tool suite">
@@ -157,6 +176,17 @@
             not a replacement for either. 4tExecutive sits a layer above the
             rest, rolling up the Fortinet tools, chkHealth and f5Health rather
             than duplicating their data.
+          </p>
+        </div>
+        <div>
+          <h2 style="--c:var(--plat)">Platform line</h2>
+          <ul>
+        <li><a href="https://github.com/gatecrest-labs/terraform-scripts"><img src="assets/terraform-scripts-mark.svg" width="36" height="36" alt="" /><b>Terraform</b><span>Run the suite on Kubernetes</span></a></li>
+          </ul>
+          <p class="note">
+            Internal use only, over VPN or a direct connection. GCP is in
+            testing; AWS, Azure and Linux are planned. It creates billable
+            cloud resources.
           </p>
         </div>
       </section>

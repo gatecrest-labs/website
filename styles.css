@@ -8,12 +8,14 @@
   --exec: #2c8c9c;
   --claude: #e08a2c;
   --cp: #c0187a;
+  --plat: #6d5bd0;
   --f5: #d42a3c;
   /* darker variants for small text on light grounds (contrast) */
   --fmg-text: #1c6e4b;
   --faz-text: #2a5fac;
   --claude-text: #9a4d12;
   --cp-text: #a3125f;
+  --plat-text: #4b3aa8;
   --f5-text: #a81c2d;
   --link: #a4521c;
   --sans: "Overpass", "Helvetica Neue", Arial, sans-serif;
