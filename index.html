@@ -34,7 +34,7 @@
       <div class="map" role="group" aria-label="Map of the tool suite">
     <svg viewBox="0 0 1100 870" role="img" aria-labelledby="mt md">
       <title id="mt">Suite map</title>
-      <desc id="md">Provider-1 line: chkHealth. BIG-IP line: f5Health. FortiManager line: 4tHealth, 4tHealth+, 4tAnalyst. FortiAnalyzer line: 4tLog. All four lines meet at 4tExecutive. The Claude line runs beneath, from Claude Code through MCP, Claude plugins and LLM at runtime to future certifications. Below it, the Platform line shows where the suite runs: GCP GKE in testing; AWS EKS, Azure AKS and Linux k3s planned.</desc>
+      <desc id="md">Provider-1 line: chkHealth. BIG-IP line: f5Health. FortiManager line: 4tHealth, 4tHealth+, 4tAnalyst. FortiAnalyzer line: 4tLog. All four lines meet at 4tExecutive. The Claude line runs beneath, from Claude Code through MCP (the mcpGateway stop), Claude plugins and LLM at runtime to future certifications. Below it, the Platform line shows where the suite runs: GCP GKE in testing; AWS EKS, Azure AKS and Linux k3s planned.</desc>
 
       <!-- Provider-1 line (magenta), around the east side to 4tExecutive -->
       <text class="line-name" x="30" y="86" style="fill:var(--cp-text)">Provider-1 line</text>
@@ -96,13 +96,13 @@
         <text class="lbl" x="860" y="572" text-anchor="middle">4tExecutive</text>
         <text class="sub" x="860" y="590" text-anchor="middle">rollup of the suite</text></g></a>
 
-      <!-- Claude line stations (not links; these are the journey) -->
+      <!-- Claude line stations (the journey; only MCP links, to the gateway) -->
       <g><circle cx="120" cy="650" r="10" fill="#fff" stroke="var(--claude)" stroke-width="6"/>
         <text class="lbl" x="120" y="692" text-anchor="middle" style="font-size:15px">Claude Code</text>
         <text class="sub" x="120" y="710" text-anchor="middle">plan · write · review</text></g>
-      <g><circle cx="320" cy="650" r="10" fill="#fff" stroke="var(--claude)" stroke-width="6"/>
+      <a class="stn" href="https://github.com/gatecrest-labs/mcp-gateway"><g><circle cx="320" cy="650" r="10" fill="#fff" stroke="var(--claude)" stroke-width="6"/>
         <text class="lbl" x="320" y="692" text-anchor="middle" style="font-size:15px">MCP</text>
-        <text class="sub" x="320" y="710" text-anchor="middle">Claude ↔ live data</text></g>
+        <text class="sub" x="320" y="710" text-anchor="middle">mcpGateway</text></g></a>
       <g><circle cx="520" cy="650" r="10" fill="#fff" stroke="var(--claude)" stroke-width="6"/>
         <text class="lbl" x="520" y="692" text-anchor="middle" style="font-size:15px">Claude plugins</text>
         <text class="sub" x="520" y="710" text-anchor="middle">read-only tools + skills</text></g>
@@ -152,6 +152,10 @@
           <h2 style="--c:var(--f5); margin-top:1.5rem">BIG-IP line</h2>
           <ul>
         <li><div class="soon"><img src="assets/f5health-mark.svg" width="36" height="36" alt="" /><b>f5Health</b><span>BIG-IP health dashboard, coming soon</span></div></li>
+          </ul>
+          <h2 style="--c:var(--claude); margin-top:1.5rem">Claude line</h2>
+          <ul>
+        <li><a href="https://github.com/gatecrest-labs/mcp-gateway"><img src="assets/mcpgateway-mark.svg" width="36" height="36" alt="" /><b>mcpGateway</b><span>One read-only MCP server for the suite</span></a></li>
           </ul>
         </div>
         <div>
@@ -204,7 +208,10 @@
             directly to those APIs and their data.
             4tAnalyst and 4tHealth+ go a step further and use an LLM at runtime,
             via MCP, to review and draft firewall rule changes before a human
-            ever sees them.
+            ever sees them. The
+            <a href="https://github.com/gatecrest-labs/mcp-gateway">mcpGateway</a> puts 4tLog,
+            4tHealth, 4tHealth+, chkHealth and f5Health behind one read-only
+            MCP server, so Claude can ask them all through a single connection.
           </p>
           <p>
             4tAnalyst, chkHealth and f5Health also ship as Claude Code plugins:
